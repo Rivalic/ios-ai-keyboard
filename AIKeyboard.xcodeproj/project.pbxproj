@@ -1,0 +1,676 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		7727A99C613FF19AA4795804 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/AIKeyboardApp.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		C219ABBDFA725DFD05EE18FD = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Models/SettingsManager.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		EC868063BC64BD79DAEC8884 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Models/ThemeManager.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		FC0D89079C7400F9734258FE = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Views/ContentView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5B11BF9293FC1F248A33619E = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Views/FeaturesView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		A285326CF6363634DAC3B737 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Views/GeminiSetupSection.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		CCC8A4722A84BFCC89964F8C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Views/HomeView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		449295CE4F62DC2FE72FA879 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Views/SettingsView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		9F4B9C2F50262D289AF79C1C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "AIKeyboard/Views/SetupGuideView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8D70DF8B057C81418AA79F9B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/AI/AIEngine.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6DE04EB69EE01B23FF86B5B5 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/AI/WritingService.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8BA47C1D892485811067659D = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/DocumentIdentity.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		1441193DFFF528A024AE0581 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/KeyboardSettingsManager.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5F96E089AF8DCFD6ECBB50B4 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/KeyboardViewController.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		E13EF51B8946DCEA68A33A51 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/Views/KeyboardView.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		D260EE5FA3A4510C19D4ECD2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "KeyboardExtension/Views/SuggestionBar.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5A17A36066E0FF5F596770C3 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Shared/BridgeVault.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		328993F125B63484ACB9CEDC = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Shared/Constants.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		8BD743FBD56CCCC8C8DD2EA9 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Shared/Extensions.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		126B1C4FBDF110FA98B70043 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Shared/GeminiBridge.swift";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6EF6FC81388FF6CD22181DAA = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "AIKeyboard/Info.plist";
+			sourceTree = "SOURCE_ROOT";
+		};
+		F13FD9A4DEEE574129110C83 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "KeyboardExtension/Info.plist";
+			sourceTree = "SOURCE_ROOT";
+		};
+		48388B8C51EFDB646EF8D980 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "AIKeyboard/PrivacyInfo.xcprivacy";
+			sourceTree = "SOURCE_ROOT";
+		};
+		0BCD7779FD27FFEF8049C235 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.xml";
+			path = "KeyboardExtension/PrivacyInfo.xcprivacy";
+			sourceTree = "SOURCE_ROOT";
+		};
+		6856E561B1C3C255EFF01C3B = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "AIKeyboard/Assets.xcassets";
+			sourceTree = "SOURCE_ROOT";
+		};
+		898AC83C95AF4BCA543DB9F2 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.plist.entitlements";
+			path = "Config/SharedAppGroup.entitlements";
+			sourceTree = "SOURCE_ROOT";
+		};
+		97D9E046B46239A413FABF6C = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "text.xcconfig";
+			path = "Config/SharedSigning.xcconfig";
+			sourceTree = "SOURCE_ROOT";
+		};
+		5C10C0D334485605DA5C42A0 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "AIKeyboard.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		1AF6E0DC859F0E81F765A736 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.app-extension";
+			includeInIndex = 0;
+			path = "KeyboardExtension.appex";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		4BC86057F2C5C3496C287470 = {
+			isa = "PBXGroup";
+			children = (
+				7727A99C613FF19AA4795804,
+				C219ABBDFA725DFD05EE18FD,
+				EC868063BC64BD79DAEC8884,
+				FC0D89079C7400F9734258FE,
+				5B11BF9293FC1F248A33619E,
+				A285326CF6363634DAC3B737,
+				CCC8A4722A84BFCC89964F8C,
+				449295CE4F62DC2FE72FA879,
+				9F4B9C2F50262D289AF79C1C,
+				6EF6FC81388FF6CD22181DAA,
+				48388B8C51EFDB646EF8D980,
+				6856E561B1C3C255EFF01C3B,
+			);
+			name = "AIKeyboard";
+			sourceTree = "<group>";
+		};
+		F1E6FB7E39BB9EB80B3CB8EE = {
+			isa = "PBXGroup";
+			children = (
+				8D70DF8B057C81418AA79F9B,
+				6DE04EB69EE01B23FF86B5B5,
+				8BA47C1D892485811067659D,
+				1441193DFFF528A024AE0581,
+				5F96E089AF8DCFD6ECBB50B4,
+				E13EF51B8946DCEA68A33A51,
+				D260EE5FA3A4510C19D4ECD2,
+				F13FD9A4DEEE574129110C83,
+				0BCD7779FD27FFEF8049C235,
+			);
+			name = "KeyboardExtension";
+			sourceTree = "<group>";
+		};
+		324581878FFEB543A70CA40E = {
+			isa = "PBXGroup";
+			children = (
+				5A17A36066E0FF5F596770C3,
+				328993F125B63484ACB9CEDC,
+				8BD743FBD56CCCC8C8DD2EA9,
+				126B1C4FBDF110FA98B70043,
+			);
+			name = "Shared";
+			sourceTree = "<group>";
+		};
+		9A73B002A8E25765E78762AA = {
+			isa = "PBXGroup";
+			children = (
+				898AC83C95AF4BCA543DB9F2,
+				97D9E046B46239A413FABF6C,
+			);
+			name = "Config";
+			sourceTree = "<group>";
+		};
+		C5EDFE8F1C763B43EF2ABE39 = {
+			isa = "PBXGroup";
+			children = (
+				5C10C0D334485605DA5C42A0,
+				1AF6E0DC859F0E81F765A736,
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		1D29FF0023A70DF318BA0964 = {
+			isa = "PBXGroup";
+			children = (
+				4BC86057F2C5C3496C287470,
+				F1E6FB7E39BB9EB80B3CB8EE,
+				324581878FFEB543A70CA40E,
+				9A73B002A8E25765E78762AA,
+				C5EDFE8F1C763B43EF2ABE39,
+			);
+			sourceTree = "<group>";
+		};
+		14DC2EF77003EC33BD060007 = {
+			isa = "PBXBuildFile";
+			fileRef = 7727A99C613FF19AA4795804;
+		};
+		311F9C0D1E411AD192424CB6 = {
+			isa = "PBXBuildFile";
+			fileRef = C219ABBDFA725DFD05EE18FD;
+		};
+		F966D2F08599402D1945B7DE = {
+			isa = "PBXBuildFile";
+			fileRef = EC868063BC64BD79DAEC8884;
+		};
+		BA1E6B26833C7A61F571EB44 = {
+			isa = "PBXBuildFile";
+			fileRef = FC0D89079C7400F9734258FE;
+		};
+		D1A819D3E797B4BFC904CE4A = {
+			isa = "PBXBuildFile";
+			fileRef = 5B11BF9293FC1F248A33619E;
+		};
+		5ADD0D2ECD5119457A8791B9 = {
+			isa = "PBXBuildFile";
+			fileRef = A285326CF6363634DAC3B737;
+		};
+		C9A6CA816BE1E609F1596621 = {
+			isa = "PBXBuildFile";
+			fileRef = CCC8A4722A84BFCC89964F8C;
+		};
+		7AC3A0D0E9CF65396C950F33 = {
+			isa = "PBXBuildFile";
+			fileRef = 449295CE4F62DC2FE72FA879;
+		};
+		6C7802D321EB30FF6DDC9453 = {
+			isa = "PBXBuildFile";
+			fileRef = 9F4B9C2F50262D289AF79C1C;
+		};
+		DD7BE3237C78247EAC5B2C74 = {
+			isa = "PBXBuildFile";
+			fileRef = 5A17A36066E0FF5F596770C3;
+		};
+		CA667EBC1C656A7F36C2BE19 = {
+			isa = "PBXBuildFile";
+			fileRef = 328993F125B63484ACB9CEDC;
+		};
+		ADCA1E0B53B54528C1C761D8 = {
+			isa = "PBXBuildFile";
+			fileRef = 8BD743FBD56CCCC8C8DD2EA9;
+		};
+		8C117A74459974B3E9079700 = {
+			isa = "PBXBuildFile";
+			fileRef = 126B1C4FBDF110FA98B70043;
+		};
+		34F015561E3324D936E23C84 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				14DC2EF77003EC33BD060007,
+				311F9C0D1E411AD192424CB6,
+				F966D2F08599402D1945B7DE,
+				BA1E6B26833C7A61F571EB44,
+				D1A819D3E797B4BFC904CE4A,
+				5ADD0D2ECD5119457A8791B9,
+				C9A6CA816BE1E609F1596621,
+				7AC3A0D0E9CF65396C950F33,
+				6C7802D321EB30FF6DDC9453,
+				DD7BE3237C78247EAC5B2C74,
+				CA667EBC1C656A7F36C2BE19,
+				ADCA1E0B53B54528C1C761D8,
+				8C117A74459974B3E9079700,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2358ECFAC24FA99A48C92294 = {
+			isa = "PBXBuildFile";
+			fileRef = 8D70DF8B057C81418AA79F9B;
+		};
+		BAE19F142B60E3B99025D669 = {
+			isa = "PBXBuildFile";
+			fileRef = 6DE04EB69EE01B23FF86B5B5;
+		};
+		4491D80563947E81C2CDC10B = {
+			isa = "PBXBuildFile";
+			fileRef = 8BA47C1D892485811067659D;
+		};
+		FA7B1F0E1BE6EF7049EA5070 = {
+			isa = "PBXBuildFile";
+			fileRef = 1441193DFFF528A024AE0581;
+		};
+		9627BCA203C61312D6ED95DC = {
+			isa = "PBXBuildFile";
+			fileRef = 5F96E089AF8DCFD6ECBB50B4;
+		};
+		F2EE7C7AFF1BFC8C82223FB0 = {
+			isa = "PBXBuildFile";
+			fileRef = E13EF51B8946DCEA68A33A51;
+		};
+		15C518745246BA19E7533945 = {
+			isa = "PBXBuildFile";
+			fileRef = D260EE5FA3A4510C19D4ECD2;
+		};
+		31DB57BF49067B2AD70B942C = {
+			isa = "PBXBuildFile";
+			fileRef = 5A17A36066E0FF5F596770C3;
+		};
+		DE77B3ECED151247DF6FC96E = {
+			isa = "PBXBuildFile";
+			fileRef = 328993F125B63484ACB9CEDC;
+		};
+		C870ABC6C31F923F3C6B0C30 = {
+			isa = "PBXBuildFile";
+			fileRef = 8BD743FBD56CCCC8C8DD2EA9;
+		};
+		008A9C1599910FE190AC9026 = {
+			isa = "PBXBuildFile";
+			fileRef = 126B1C4FBDF110FA98B70043;
+		};
+		CA7E7617B4AF025A29EE65A3 = {
+			isa = "PBXSourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				2358ECFAC24FA99A48C92294,
+				BAE19F142B60E3B99025D669,
+				4491D80563947E81C2CDC10B,
+				FA7B1F0E1BE6EF7049EA5070,
+				9627BCA203C61312D6ED95DC,
+				F2EE7C7AFF1BFC8C82223FB0,
+				15C518745246BA19E7533945,
+				31DB57BF49067B2AD70B942C,
+				DE77B3ECED151247DF6FC96E,
+				C870ABC6C31F923F3C6B0C30,
+				008A9C1599910FE190AC9026,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A228232A9FD260116AD2ABB2 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C97B9CFB30DED677F9F89929 = {
+			isa = "PBXFrameworksBuildPhase";
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4A912959CD9CBDF71A87DB38 = {
+			isa = "PBXBuildFile";
+			fileRef = 6856E561B1C3C255EFF01C3B;
+		};
+		DA8E07017706790028B2D090 = {
+			isa = "PBXBuildFile";
+			fileRef = 48388B8C51EFDB646EF8D980;
+		};
+		441330480092DA101B523268 = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				4A912959CD9CBDF71A87DB38,
+				DA8E07017706790028B2D090,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		2C23BBDF3D7DA07A417A0759 = {
+			isa = "PBXBuildFile";
+			fileRef = 0BCD7779FD27FFEF8049C235;
+		};
+		26E086DC0B1BE31C915D5D2E = {
+			isa = "PBXResourcesBuildPhase";
+			buildActionMask = 2147483647;
+			files = (
+				2C23BBDF3D7DA07A417A0759,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BE65C408D5E9A7F299A93CD8 = {
+			isa = "PBXBuildFile";
+			fileRef = 1AF6E0DC859F0E81F765A736;
+			settings = {
+				ATTRIBUTES = (
+					"RemoveHeadersOnCopy",
+				);
+			};
+		};
+		AD16C9FC802F6EEAF8E9CD32 = {
+			isa = "PBXCopyFilesBuildPhase";
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				BE65C408D5E9A7F299A93CD8,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F8ADF2D177F8EB5C6B358C3 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "15.0";
+				SDKROOT = "iphoneos";
+				SWIFT_VERSION = "5.0";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = "1.1.0";
+				CURRENT_PROJECT_VERSION = "2";
+				APP_GROUP_IDENTIFIER = "group.com.rivalic.aikeyboard.shared";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				ENABLE_TESTABILITY = "YES";
+				ONLY_ACTIVE_ARCH = "YES";
+			};
+			name = "Debug";
+		};
+		2FD815DA4A4C6F5B43D019D8 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				CLANG_ENABLE_MODULES = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "15.0";
+				SDKROOT = "iphoneos";
+				SWIFT_VERSION = "5.0";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = "NO";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				MARKETING_VERSION = "1.1.0";
+				CURRENT_PROJECT_VERSION = "2";
+				APP_GROUP_IDENTIFIER = "group.com.rivalic.aikeyboard.shared";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				VALIDATE_PRODUCT = "YES";
+			};
+			name = "Release";
+		};
+		E6CD8A432FE5EF267ACD196B = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				9F8ADF2D177F8EB5C6B358C3,
+				2FD815DA4A4C6F5B43D019D8,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		16DAB14D0EFB72F8FDE7D256 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rivalic.aikeyboard";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "AIKeyboard/Info.plist";
+				CODE_SIGN_STYLE = "Automatic";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				SKIP_INSTALL = "NO";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+			name = "Debug";
+		};
+		4A4F4E0BC921098ED626276D = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rivalic.aikeyboard";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "AIKeyboard/Info.plist";
+				CODE_SIGN_STYLE = "Automatic";
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				SKIP_INSTALL = "NO";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+			};
+			name = "Release";
+		};
+		097A24A191E0CA94E26DD663 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				16DAB14D0EFB72F8FDE7D256,
+				4A4F4E0BC921098ED626276D,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		FB8C0C4B2A26010223521254 = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rivalic.aikeyboard.KeyboardExtension";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "KeyboardExtension/Info.plist";
+				CODE_SIGN_STYLE = "Automatic";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				SKIP_INSTALL = "YES";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = "Debug";
+		};
+		EB645797EAED6D5EF2FE550C = {
+			isa = "XCBuildConfiguration";
+			buildSettings = {
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.rivalic.aikeyboard.KeyboardExtension";
+				GENERATE_INFOPLIST_FILE = "NO";
+				INFOPLIST_FILE = "KeyboardExtension/Info.plist";
+				CODE_SIGN_STYLE = "Automatic";
+				APPLICATION_EXTENSION_API_ONLY = "YES";
+				SKIP_INSTALL = "YES";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+			};
+			name = "Release";
+		};
+		0CF8E8FF3AB921D58BCCB250 = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				FB8C0C4B2A26010223521254,
+				EB645797EAED6D5EF2FE550C,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		D24235165EEA1375B23457A1 = {
+			isa = "PBXContainerItemProxy";
+			containerPortal = 60C7A23C4EC5B3FBF73EFCBC;
+			proxyType = 1;
+			remoteGlobalIDString = 8658FB8A3C5F9837D3FAA3FE;
+			remoteInfo = "KeyboardExtension";
+		};
+		47EE08A0458CE2203DE94B51 = {
+			isa = "PBXTargetDependency";
+			target = 8658FB8A3C5F9837D3FAA3FE;
+			targetProxy = D24235165EEA1375B23457A1;
+		};
+		8658FB8A3C5F9837D3FAA3FE = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = 0CF8E8FF3AB921D58BCCB250;
+			buildPhases = (
+				CA7E7617B4AF025A29EE65A3,
+				C97B9CFB30DED677F9F89929,
+				26E086DC0B1BE31C915D5D2E,
+			);
+			buildRules = ();
+			dependencies = ();
+			name = "KeyboardExtension";
+			productName = "KeyboardExtension";
+			productReference = 1AF6E0DC859F0E81F765A736;
+			productType = "com.apple.product-type.app-extension";
+		};
+		903B4049435830ED282D2340 = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = 097A24A191E0CA94E26DD663;
+			buildPhases = (
+				34F015561E3324D936E23C84,
+				A228232A9FD260116AD2ABB2,
+				441330480092DA101B523268,
+				AD16C9FC802F6EEAF8E9CD32,
+			);
+			buildRules = ();
+			dependencies = (
+				47EE08A0458CE2203DE94B51,
+			);
+			name = "AIKeyboard";
+			productName = "AIKeyboard";
+			productReference = 5C10C0D334485605DA5C42A0;
+			productType = "com.apple.product-type.application";
+		};
+		60C7A23C4EC5B3FBF73EFCBC = {
+			isa = "PBXProject";
+			attributes = {
+				BuildIndependentTargetsInParallel = "YES";
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					903B4049435830ED282D2340 = {
+						CreatedOnToolsVersion = "16.0";
+						ProvisioningStyle = "Automatic";
+					};
+					8658FB8A3C5F9837D3FAA3FE = {
+						CreatedOnToolsVersion = "16.0";
+						ProvisioningStyle = "Automatic";
+					};
+				};
+			};
+			buildConfigurationList = E6CD8A432FE5EF267ACD196B;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en",
+				"Base",
+			);
+			mainGroup = 1D29FF0023A70DF318BA0964;
+			productRefGroup = C5EDFE8F1C763B43EF2ABE39;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				903B4049435830ED282D2340,
+				8658FB8A3C5F9837D3FAA3FE,
+			);
+		};
+	};
+	rootObject = 60C7A23C4EC5B3FBF73EFCBC;
+}

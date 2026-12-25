@@ -1,0 +1,253 @@
+name: iOS native build and smoke test
+
+# No automatic push trigger: the repository can be updated in multiple commits.
+# An owner can run a final validated revision deliberately in Actions.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_unsigned_device:
+        description: "Also package an unsigned device-target IPA (for re-signing; cannot install directly)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-native-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    name: Simulator build and host launch
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Test package verification safeguards
+        run: python3 scripts/test_verify_bundle.py
+
+      - name: Verify checked-in Xcode project graph
+        run: python3 scripts/test_project_structure.py
+
+      - name: Check deterministic Xcode project generation
+        run: |
+          python3 scripts/generate_xcode_project.py
+          git diff --exit-code -- AIKeyboard.xcodeproj
+
+      - name: Test portable writing engine and network safeguards
+        run: bash scripts/test_portable.sh
+
+
+      - name: Confirm runner toolchain and shared scheme
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          xcodebuild -version
+          xcodebuild -showsdks
+          xcodebuild -list -project AIKeyboard.xcodeproj
+          xcrun simctl list devices available
+
+      - name: Build unsigned iOS Simulator app
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/simulator-output"
+          xcodebuild build \
+            -project AIKeyboard.xcodeproj \
+            -scheme AIKeyboard \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/keyboard-simulator" \
+            -resultBundlePath "$RUNNER_TEMP/simulator-output/Build.xcresult" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee "$RUNNER_TEMP/simulator-output/build.log"
+
+      - name: Verify real embedded keyboard extension
+        id: bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/keyboard-simulator/Build/Products/Debug-iphonesimulator/AIKeyboard.app"
+          python3 scripts/verify_bundle.py "$APP" --platform iPhoneSimulator
+          ID=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")
+          printf 'bundle_id=%s\n' "$ID" >> "$GITHUB_OUTPUT"
+
+      - name: Select available iPhone simulator
+        id: sim
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcrun simctl list devices available -j > "$RUNNER_TEMP/simulator-devices.json"
+          python3 - "$RUNNER_TEMP/simulator-devices.json" "$GITHUB_OUTPUT" <<'PY'
+          import json, sys
+          from pathlib import Path
+          data = json.loads(Path(sys.argv[1]).read_text())
+          eligible = []
+          for runtime, devices in data["devices"].items():
+              if "SimRuntime.iOS-" not in runtime:
+                  continue
+              version = tuple(int(n) for n in runtime.split("iOS-")[-1].split("-"))
+              for device in devices:
+                  if device.get("isAvailable") and device.get("name", "").startswith("iPhone"):
+                      eligible.append((version, device["name"] == "iPhone 17", device["udid"], device["name"]))
+          if not eligible:
+              raise SystemExit("No usable iPhone simulator is preinstalled on this macOS runner.")
+          _, _, udid, name = max(eligible)
+          print(f"Selected: {name} ({udid})")
+          with open(sys.argv[2], "a") as f:
+              f.write("udid=" + udid + "\n")
+          PY
+
+      - name: Boot, install and launch the containing app
+        shell: bash
+        env:
+          SIMULATOR_UDID: ${{ steps.sim.outputs.udid }}
+          APP_BUNDLE_ID: ${{ steps.bundle.outputs.bundle_id }}
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/keyboard-simulator/Build/Products/Debug-iphonesimulator/AIKeyboard.app"
+          # If the image already booted this simulator, bootstatus handles it.
+          if ! xcrun simctl list devices booted | grep -F "$SIMULATOR_UDID" >/dev/null; then
+            xcrun simctl boot "$SIMULATOR_UDID"
+          fi
+          xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcrun simctl install "$SIMULATOR_UDID" "$APP"
+          xcrun simctl get_app_container "$SIMULATOR_UDID" "$APP_BUNDLE_ID" app
+          xcrun simctl launch --terminate-running-process "$SIMULATOR_UDID" "$APP_BUNDLE_ID"
+          sleep 3
+          xcrun simctl io "$SIMULATOR_UDID" screenshot "$RUNNER_TEMP/simulator-output/host-launch.png"
+
+      - name: Package simulator-only app
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/keyboard-simulator/Build/Products/Debug-iphonesimulator/AIKeyboard.app"
+          ditto -c -k --keepParent "$APP" "$RUNNER_TEMP/simulator-output/AIKeyboard-SIMULATOR-ONLY.zip"
+          unzip -t "$RUNNER_TEMP/simulator-output/AIKeyboard-SIMULATOR-ONLY.zip" >/dev/null
+
+      - name: Upload simulator-only app and launch image
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: AIKeyboard-SIMULATOR-ONLY
+          path: |
+            ${{ runner.temp }}/simulator-output/AIKeyboard-SIMULATOR-ONLY.zip
+            ${{ runner.temp }}/simulator-output/host-launch.png
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload build diagnostics
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: simulator-build-diagnostics
+          path: |
+            ${{ runner.temp }}/simulator-output/build.log
+            ${{ runner.temp }}/simulator-output/Build.xcresult
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Write accurate summary
+        if: success()
+        run: |
+          {
+            echo '### Simulator verified'
+            echo 'The host app compiled, embedded the keyboard extension, installed and launched on a GitHub-hosted simulator.'
+            echo 'This is not an iPhone-installable app and does not certify actual cross-app keyboard interaction.'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  unsigned-device:
+    name: Optional unsigned iPhone build
+    # Same-repository PRs create the requested device artifact automatically.
+    # Fork PRs only receive simulator QA; no signed output is ever produced.
+    if: >-
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+      || (github.event_name == 'workflow_dispatch' && inputs.build_unsigned_device)
+    needs: simulator
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Build device-target app with signing explicitly off
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/device-output"
+          xcodebuild -version
+          xcodebuild build \
+            -project AIKeyboard.xcodeproj \
+            -scheme AIKeyboard \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/keyboard-device" \
+            -resultBundlePath "$RUNNER_TEMP/device-output/Build.xcresult" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            2>&1 | tee "$RUNNER_TEMP/device-output/build.log"
+
+      - name: Verify and create UNSIGNED IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/keyboard-device/Build/Products/Release-iphoneos/AIKeyboard.app"
+          OUTPUT="$RUNNER_TEMP/device-output"
+          python3 scripts/verify_bundle.py "$APP" --platform iPhoneOS --unsigned
+          mkdir -p "$OUTPUT/Payload"
+          ditto "$APP" "$OUTPUT/Payload/AIKeyboard.app"
+          (
+            cd "$OUTPUT"
+            zip -qry AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa Payload
+            unzip -t AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa
+            python3 "$GITHUB_WORKSPACE/scripts/verify_bundle.py" \
+              AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa --platform iPhoneOS --unsigned
+            shasum -a 256 AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa \
+              > AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa.sha256
+            printf '%s\n' 'UNSIGNED device build; cannot be installed as-is.' \
+              'Both the containing app and the embedded keyboard extension must be properly provisioned and signed.' \
+              'This is not a TestFlight or App Store build. No Apple account or signing credentials were used.' \
+              > READ-ME-FIRST.txt
+          )
+
+      - name: Upload explicitly unsigned device artifact
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: AIKeyboard-UNSIGNED-REQUIRES-RESIGNING
+          path: |
+            ${{ runner.temp }}/device-output/AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa
+            ${{ runner.temp }}/device-output/AIKeyboard-UNSIGNED-REQUIRES-RESIGNING.ipa.sha256
+            ${{ runner.temp }}/device-output/READ-ME-FIRST.txt
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Upload device build diagnostics
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: device-build-diagnostics
+          path: |
+            ${{ runner.temp }}/device-output/build.log
+            ${{ runner.temp }}/device-output/Build.xcresult
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Explain signing limitation
+        if: success()
+        run: |
+          {
+            echo '### Unsigned device-target package verified'
+            echo 'An actual iPhone-target IPA containing the native keyboard extension was created.'
+            echo 'It requires appropriate code signing and provisioning before any real-device installation. No publishing occurred.'
+          } >> "$GITHUB_STEP_SUMMARY"

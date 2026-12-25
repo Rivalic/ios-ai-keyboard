@@ -1,0 +1,7 @@
+// OPTIONAL: apply only when both App IDs and provisioning profiles authorize the same App Group.
+// This file is not used by default, so an unsigned simulator build and an offline personal device
+// build do not require App Groups or an Apple Developer Program membership.
+// Change the group and bundle IDs to identifiers you have actually registered for your team.
+APP_GROUP_IDENTIFIER = group.com.rivalic.aikeyboard.shared
+CODE_SIGN_ENTITLEMENTS = Config/SharedAppGroup.entitlements
+CODE_SIGN_STYLE = Automatic
