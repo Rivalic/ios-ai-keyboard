@@ -66,7 +66,7 @@ struct SettingsView: View {
                         Text(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—")
                             .foregroundColor(.secondary)
                     }
-                    Link("GitHub Repository", destination: URL(string: "https://github.com/Rivalic/crimson-keyboard-ios")!)
+                    Link("GitHub Repository", destination: URL(string: "https://github.com/Rivalic/ios-ai-keyboard")!)
                 } header: {
                     Text("About")
                 }
